@@ -1,0 +1,2235 @@
+/* ============================================
+   CSS RESET AND BASE STYLES
+   ============================================ */
+
+/* Import Poppins font for modern, rounded typography */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Reset default margins and padding, use border-box for easier sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base body styles - mobile-first approach */
+body {
+    /* Modern rounded font for Gen-Z appeal */
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Warmer gradient: lavender to warm violet for friendly feel */
+    background: linear-gradient(145deg, #a78bda 0%, #9d6eb5 50%, #8b5a9c 100%);
+    /* Minimum height covers full viewport */
+    min-height: 100vh;
+    /* Prevent horizontal scrolling */
+    overflow-x: hidden;
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+
+/* Main app container - centers content and sets max width */
+.container {
+    /* Maximum width for larger screens */
+    max-width: 480px;
+    /* Center horizontally */
+    margin: 0 auto;
+    /* Padding for breathing room */
+    padding: 24px;
+    /* Full viewport height minus some padding */
+    min-height: 100vh;
+    /* Flexbox for vertical layout */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   SCREEN MANAGEMENT
+   ============================================ */
+
+/* Base screen styles - hidden by default */
+.screen {
+    display: none;
+    /* Fade in animation */
+    animation: fadeIn 0.3s ease;
+    /* Take available space */
+    flex: 1;
+    /* Center content vertically */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hide all screens by default */
+.screen:not(.active) {
+    display: none !important;
+}
+
+/* Show active screen */
+.screen.active {
+    display: flex !important;
+}
+
+/* Fade in animation for smooth transitions */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   HOME SCREEN STYLES
+   ============================================ */
+
+/* Header section with app title */
+.header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+/* Main app title - bold and friendly */
+.header h1 {
+    /* Large, bold title */
+    font-size: 2.6rem;
+    font-weight: 700;
+    /* Soft off-white for warmth */
+    color: #fff8f5;
+    /* Subtle text shadow for depth */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 12px;
+    /* Letter spacing for elegance */
+    letter-spacing: -0.5px;
+}
+
+/* Tagline below title - reduced opacity for elegance */
+.tagline {
+    font-size: 1.1rem;
+    font-weight: 500;
+    /* Lower opacity for visual hierarchy */
+    color: rgba(255, 248, 245, 0.75);
+    letter-spacing: 0.3px;
+}
+
+/* Radial glow container for scan button focus effect */
+#home-screen {
+    position: relative;
+}
+
+/* Subtle radial glow behind scan button */
+.scan-button-wrapper {
+    position: relative;
+}
+
+.scan-button-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 200, 170, 0.25) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Large scan button - main CTA with premium feel */
+.scan-button {
+    /* Large, tappable size for mobile */
+    width: 200px;
+    height: 200px;
+    /* Circular shape */
+    border-radius: 50%;
+    /* Warm off-white background */
+    background: linear-gradient(145deg, #fffaf7 0%, #fff5f0 100%);
+    /* Subtle inner border for depth */
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    /* Large text */
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    /* Warm coral text */
+    color: #e07a5f;
+    /* Pointer cursor on hover */
+    cursor: pointer;
+    /* Smooth transitions for hover effects */
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Soft layered shadow for depth */
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.15),
+        0 4px 16px rgba(224, 122, 95, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    /* Center text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Ensure above glow */
+    position: relative;
+    z-index: 1;
+    /* Gap between text and emoji */
+    gap: 8px;
+}
+
+/* Hover state - subtle scale up */
+.scan-button:hover {
+    transform: scale(1.03);
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.18),
+        0 6px 20px rgba(224, 122, 95, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+/* Active/tap state - scale down for tactile feedback */
+.scan-button:active {
+    transform: scale(0.97);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(224, 122, 95, 0.15),
+        inset 0 2px 4px rgba(255, 255, 255, 0.7);
+}
+
+/* Instruction text below button - friendly microcopy */
+.instruction {
+    margin-top: 32px;
+    /* Soft off-white */
+    color: rgba(255, 248, 245, 0.85);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.2px;
+}
+
+/* Manual entry section - glassmorphism card */
+.manual-entry-home {
+    margin-top: 40px;
+    text-align: center;
+    padding: 24px;
+    /* Glassmorphism effect */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    /* Subtle border for glass edge */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 340px;
+    /* Soft shadow */
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    /* Allow content to expand */
+    overflow: visible;
+}
+
+/* Search mode toggle */
+.search-mode-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.search-mode-btn {
+    flex: 1;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search-mode-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.search-mode-btn.active {
+    background: linear-gradient(135deg, rgba(232, 165, 152, 0.3) 0%, rgba(224, 122, 95, 0.3) 100%);
+    border-color: #e07a5f;
+    color: white;
+}
+
+.search-section p {
+    color: rgba(255, 248, 245, 0.9);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+/* Search results dropdown */
+.search-results {
+    margin-top: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search-result-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #e07a5f;
+}
+
+.search-result-item .product-image {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    min-height: 70px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-result-item .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: white;
+    display: block;
+}
+
+.search-result-item .product-image .no-image {
+    font-size: 1.5rem;
+}
+
+.search-result-item .product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-item .product-title {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-item .product-brand {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+}
+
+.search-result-item .product-quantity {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+.search-result-item .product-nutriscore {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.nutriscore-a { background: #038141; color: white; }
+.nutriscore-b { background: #85bb2f; color: white; }
+.nutriscore-c { background: #fecb02; color: #333; }
+.nutriscore-d { background: #ee8100; color: white; }
+.nutriscore-e { background: #e63e11; color: white; }
+
+.search-loading {
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 16px;
+    font-size: 0.9rem;
+}
+
+.search-no-results {
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 16px;
+    font-size: 0.85rem;
+}
+
+.manual-entry-home p {
+    /* Soft off-white */
+    color: rgba(255, 248, 245, 0.9);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.manual-input-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.manual-input-row input {
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    /* Pill-style rounded corners */
+    border-radius: 50px;
+    width: 180px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    color: #5a4a6a;
+    /* Subtle inner shadow */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+}
+
+.manual-input-row input:focus {
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 0 0 3px rgba(224, 122, 95, 0.3);
+}
+
+.manual-input-row input::placeholder {
+    color: #a99baf;
+}
+
+/* Look Up button - coral accent, pill style */
+.manual-input-row button {
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    /* Pill shape */
+    border-radius: 50px;
+    /* Coral gradient for warmth */
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    /* Soft shadow */
+    box-shadow: 0 4px 16px rgba(224, 122, 95, 0.3);
+}
+
+.manual-input-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224, 122, 95, 0.4);
+}
+
+.manual-input-row button:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   SCANNER SCREEN STYLES
+   ============================================ */
+
+/* Scanner header with title and back button */
+.scanner-header {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.scanner-header h2 {
+    color: #fff8f5;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Back button style - pill shape, consistent palette */
+.back-button {
+    /* Glassmorphism style */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff8f5;
+    padding: 12px 24px;
+    /* Pill shape */
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: 15px;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.back-button:active {
+    transform: translateY(0);
+}
+
+/* Camera reader container */
+#reader {
+    /* Fixed width for consistent scanning */
+    width: 100%;
+    max-width: 400px;
+    /* Minimum height for camera view */
+    min-height: 300px;
+    /* Rounded corners */
+    border-radius: 20px;
+    /* Hidden overflow to clip camera feed corners */
+    overflow: hidden;
+    /* Warm border */
+    border: 4px solid rgba(255, 255, 255, 0.4);
+    /* Shadow for depth */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    /* Dark background before camera loads */
+    background: #2a2035;
+}
+
+/* Status text shown while scanning */
+.status-text {
+    margin-top: 20px;
+    color: #fff8f5;
+    font-size: 1.1rem;
+    font-weight: 500;
+    /* Pulsing animation to show activity */
+    animation: pulse 1.5s infinite;
+}
+
+/* Pulse animation for scanning status */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ============================================
+   RESULT SCREEN STYLES
+   ============================================ */
+
+/* Result card container */
+.result-card {
+    background: #fffaf7;
+    border-radius: 24px;
+    padding: 32px;
+    width: 100%;
+    max-width: 400px;
+    /* Shadow for elevation */
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Product header with image and name */
+.product-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.product-image-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.product-image-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: white;
+}
+
+.product-image-large .no-image-large {
+    font-size: 3rem;
+}
+
+/* Product name styling */
+.product-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #3d3347;
+    margin-bottom: 0;
+    text-align: center;
+    /* Limit lines and add ellipsis if too long */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Health score badge - base styles */
+.health-badge {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Green badge for "Good" score */
+.health-badge.good {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+}
+
+/* Yellow badge for "Okay" score */
+.health-badge.okay {
+    background: #fff3cd;
+    color: #856404;
+    border: 2px solid #ffc107;
+}
+
+/* Red badge for "Avoid" score */
+.health-badge.avoid {
+    background: #f8d7da;
+    color: #721c24;
+    border: 2px solid #dc3545;
+}
+
+/* Health percentage ring */
+.health-percentage-container {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.health-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
+}
+
+.health-ring svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.health-ring-bg {
+    fill: none;
+    stroke: #efe8e4;
+    stroke-width: 8;
+}
+
+.health-ring-progress {
+    fill: none;
+    stroke: #28a745;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 1s ease-out, stroke 0.3s ease;
+}
+
+.health-ring.score-low .health-ring-progress {
+    stroke: #dc3545;
+}
+
+.health-ring.score-medium .health-ring-progress {
+    stroke: #ffc107;
+}
+
+.health-ring.score-high .health-ring-progress {
+    stroke: #28a745;
+}
+
+.health-percentage-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #3d3347;
+}
+
+.health-label {
+    color: #7a6b85;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* Nutrition section */
+.nutrition-section {
+    margin: 24px 0;
+    padding: 18px;
+    background: #f5f0ed;
+    border-radius: 16px;
+}
+
+.nutrition-section h3 {
+    color: #3d3347;
+    margin-bottom: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.per-100g {
+    font-weight: 400;
+    color: #9a8ba3;
+    font-size: 0.85rem;
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.nutrition-item {
+    background: #fffaf7;
+    padding: 14px 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.nutrition-icon {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.nutrition-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #9a8ba3;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.nutrition-value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #3d3347;
+}
+
+.minerals-heading {
+    color: #5a4a6a;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 16px;
+    margin-bottom: 12px;
+}
+
+.minerals-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.nutrition-item.mineral {
+    padding: 12px 8px;
+}
+
+.nutrition-item.mineral .nutrition-label {
+    font-size: 0.7rem;
+}
+
+.nutrition-item.mineral .nutrition-value {
+    font-size: 0.85rem;
+}
+
+/* Ingredients section */
+.ingredients-section {
+    text-align: left;
+    margin-top: 12px;
+}
+
+.ingredients-section h3 {
+    color: #3d3347;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Analyze ingredients button */
+.analyze-btn {
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Ingredients analysis results */
+.ingredients-analysis {
+    display: none;
+    margin-top: 16px;
+}
+
+.ingredient-card {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border-left: 4px solid;
+}
+
+.ingredient-card.health-good {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border-left-color: #10b981;
+}
+
+.ingredient-card.health-neutral {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+    border-left-color: #f59e0b;
+}
+
+.ingredient-card.health-concerning {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+    border-left-color: #ef4444;
+}
+
+.ingredient-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.ingredient-emoji {
+    font-size: 1.1rem;
+}
+
+.ingredient-name {
+    font-weight: 600;
+    color: #3d3347;
+    font-size: 0.95rem;
+    text-transform: capitalize;
+}
+
+.ingredient-desc {
+    color: #5a4a6a;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.analysis-error {
+    color: #ef4444;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.9rem;
+}
+
+/* Ingredients text styling */
+.ingredients-text {
+    color: #5a4a6a;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    /* Scrollable if ingredients list is long */
+    max-height: 200px;
+    overflow-y: auto;
+    /* Light background for readability */
+    background: #f5f0ed;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+/* ============================================
+   ERROR SCREEN STYLES
+   ============================================ */
+
+/* Error card styling */
+.error-card {
+    background: #fffaf7;
+    border-radius: 24px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+}
+
+/* Large emoji for error state */
+.error-emoji {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.error-card h2 {
+    color: #3d3347;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.error-card p {
+    color: #7a6b85;
+    font-size: 1rem;
+}
+
+/* Add product button on error screen - coral accent */
+.add-product-button {
+    margin-top: 24px;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    /* Pill shape */
+    border-radius: 50px;
+    /* Warm coral gradient */
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(224, 122, 95, 0.35);
+}
+
+.add-product-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(224, 122, 95, 0.45);
+}
+
+.add-product-button:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   ADD PRODUCT SCREEN STYLES
+   ============================================ */
+
+.add-card {
+    background: #fffaf7;
+    border-radius: 24px;
+    padding: 32px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+    margin-top: 15px;
+}
+
+.add-card h2 {
+    color: #3d3347;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.add-subtitle {
+    color: #7a6b85;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #3d3347;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #efe8e4;
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+    background: #fffaf7;
+    color: #3d3347;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #e07a5f;
+    box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* Submit button - coral gradient, pill style */
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    /* Pill shape */
+    border-radius: 50px;
+    /* Warm coral gradient */
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(224, 122, 95, 0.35);
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(224, 122, 95, 0.45);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+/* Quick add options section */
+.quick-add-options {
+    margin-bottom: 24px;
+}
+
+.quick-option {
+    background: #f5f0ed;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.quick-option label {
+    display: block;
+    font-weight: 600;
+    color: #3d3347;
+    margin-bottom: 6px;
+}
+
+.option-desc {
+    font-size: 0.85rem;
+    color: #7a6b85;
+    margin-bottom: 12px;
+}
+
+.option-button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #e07a5f;
+    border-radius: 50px;
+    background: white;
+    color: #e07a5f;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.option-button:hover {
+    background: #e07a5f;
+    color: white;
+}
+
+.url-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.url-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #efe8e4;
+    border-radius: 50px;
+    background: #fffaf7;
+    color: #3d3347;
+}
+
+.url-input-row input:focus {
+    outline: none;
+    border-color: #e07a5f;
+    box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+}
+
+.option-button-small {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(224, 122, 95, 0.3);
+}
+
+.option-button-small:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224, 122, 95, 0.4);
+}
+
+.status-msg {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #7a6b85;
+    font-weight: 500;
+}
+
+.status-msg.success {
+    color: #28a745;
+}
+
+.status-msg.error {
+    color: #dc3545;
+}
+
+.status-msg.loading {
+    color: #e07a5f;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #efe8e4;
+}
+
+.divider span {
+    padding: 0 16px;
+    color: #9a8ba3;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   DISCLAIMER FOOTER
+   ============================================ */
+
+/* Fixed disclaimer at bottom */
+.disclaimer {
+    /* Push to bottom */
+    margin-top: auto;
+    /* Center text */
+    text-align: center;
+    /* Padding for breathing room */
+    padding: 20px;
+    /* Soft off-white with lower opacity */
+    color: rgba(255, 248, 245, 0.7);
+    /* Smaller font size */
+    font-size: 0.8rem;
+    font-weight: 500;
+    /* Top border for separation */
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+
+/* Loading overlay shown during API calls */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(45, 35, 55, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Spinning loader animation */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #e07a5f;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: #fff8f5;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   POINTS DISPLAY
+   ============================================ */
+
+/* Points badge - top right corner */
+.points-display {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+.points-icon {
+    font-size: 1rem;
+}
+
+#points-count {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff8f5;
+}
+
+.points-label {
+    font-size: 0.8rem;
+    color: rgba(255, 248, 245, 0.8);
+    font-weight: 500;
+}
+
+/* Points earned toast notification */
+.points-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+    color: #3d3347;
+    padding: 24px 40px;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    z-index: 1001;
+    box-shadow: 0 10px 40px rgba(255, 179, 71, 0.5);
+    opacity: 0;
+    animation: toastPop 2.5s ease forwards;
+}
+
+@keyframes toastPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    25% { transform: translate(-50%, -50%) scale(1); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+}
+
+/* ============================================
+   ERROR SCREEN ENHANCEMENTS
+   ============================================ */
+
+.community-help {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #3d3347;
+    margin-top: 16px;
+    margin-bottom: 4px;
+}
+
+.community-sub {
+    font-size: 0.9rem;
+    color: #7a6b85;
+    margin-bottom: 20px;
+}
+
+.quick-link-add {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.quick-url-input {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #efe8e4;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #fffaf7;
+    color: #3d3347;
+    transition: all 0.25s ease;
+}
+
+.quick-url-input:focus {
+    outline: none;
+    border-color: #e07a5f;
+    box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+}
+
+.quick-fetch-btn {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(224, 122, 95, 0.3);
+}
+
+.quick-fetch-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224, 122, 95, 0.4);
+}
+
+.quick-fetch-btn:active {
+    transform: translateY(0);
+}
+
+.error-divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.error-divider::before,
+.error-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #efe8e4;
+}
+
+.error-divider span {
+    padding: 0 16px;
+    color: #9a8ba3;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.add-product-button-secondary {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #e07a5f;
+    border-radius: 50px;
+    background: transparent;
+    color: #e07a5f;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.add-product-button-secondary:hover {
+    background: #e07a5f;
+    color: white;
+}
+
+/* ============================================
+   CONFIRMATION SCREEN
+   ============================================ */
+
+.confirm-card {
+    background: #fffaf7;
+    border-radius: 24px;
+    padding: 32px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+    margin-top: 15px;
+}
+
+.confirm-card h2 {
+    color: #3d3347;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.confirm-subtitle {
+    color: #7a6b85;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.preview-card {
+    background: #f5f0ed;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.preview-row {
+    margin-bottom: 16px;
+}
+
+.preview-row:last-child {
+    margin-bottom: 0;
+}
+
+.preview-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #7a6b85;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.preview-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #efe8e4;
+    border-radius: 10px;
+    background: #fffaf7;
+    color: #3d3347;
+    transition: all 0.25s ease;
+}
+
+.preview-input:focus {
+    outline: none;
+    border-color: #e07a5f;
+}
+
+.preview-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #efe8e4;
+    border-radius: 10px;
+    background: #fffaf7;
+    color: #3d3347;
+    resize: vertical;
+    transition: all 0.25s ease;
+}
+
+.preview-textarea:focus {
+    outline: none;
+    border-color: #e07a5f;
+}
+
+.source-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
+}
+
+.preview-source {
+    font-size: 0.85rem;
+    color: #28a745;
+    font-weight: 500;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.ocr-fallback {
+    background: #fff3cd;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.ocr-fallback p {
+    color: #856404;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.ocr-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: 2px solid #ffc107;
+    border-radius: 50px;
+    background: white;
+    color: #856404;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.ocr-btn:hover {
+    background: #ffc107;
+    color: white;
+}
+
+.points-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 179, 71, 0.15) 100%);
+    border-radius: 12px;
+}
+
+.points-preview-text {
+    color: #7a6b85;
+    font-size: 0.95rem;
+}
+
+.points-earn {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #e07a5f;
+}
+
+.confirm-save-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.35);
+}
+
+.confirm-save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(34, 197, 94, 0.45);
+}
+
+.confirm-save-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   BMI CALCULATOR STYLES
+   ============================================ */
+
+/* BMI section container - inside card */
+.bmi-section {
+    margin-top: 20px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 16px;
+}
+
+/* Toggle button to expand/collapse */
+.bmi-toggle {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.bmi-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.bmi-toggle-icon {
+    font-size: 1.2rem;
+}
+
+.bmi-toggle-text {
+    flex: 1;
+    text-align: left;
+    color: rgba(255, 248, 245, 0.9);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.bmi-arrow {
+    color: rgba(255, 248, 245, 0.7);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.bmi-arrow.open {
+    transform: rotate(180deg);
+}
+
+/* Collapsible content area */
+.bmi-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease, margin 0.3s ease;
+    padding: 0;
+    margin-top: 0;
+}
+
+.bmi-content.open {
+    max-height: 800px;
+    padding-top: 16px;
+    margin-top: 12px;
+    overflow-y: visible;
+}
+
+.bmi-subtitle {
+    color: rgba(255, 248, 245, 0.75);
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Input group container */
+.bmi-input-group {
+    margin-bottom: 18px;
+}
+
+.bmi-label {
+    display: block;
+    color: rgba(255, 248, 245, 0.9);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Gender toggle buttons */
+.gender-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.gender-btn {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.gender-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.gender-btn.active {
+    background: linear-gradient(135deg, rgba(232, 165, 152, 0.3) 0%, rgba(224, 122, 95, 0.3) 100%);
+    border-color: #e07a5f;
+    color: white;
+}
+
+.gender-btn span {
+    font-size: 1.1rem;
+}
+
+/* Unit toggle buttons */
+.bmi-unit-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.unit-btn {
+    flex: 1;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: rgba(255, 248, 245, 0.8);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.unit-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.unit-btn.active {
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+}
+
+/* Input row for measurements */
+.bmi-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bmi-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    color: #5a4a6a;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+}
+
+.bmi-input-row input:focus {
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 0 0 3px rgba(224, 122, 95, 0.3);
+}
+
+.bmi-input-row input::placeholder {
+    color: #a99baf;
+}
+
+.input-unit {
+    color: rgba(255, 248, 245, 0.7);
+    font-size: 0.85rem;
+    font-weight: 500;
+    min-width: 30px;
+}
+
+/* BMI Result display */
+.bmi-result {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+    animation: fadeIn 0.3s ease;
+}
+
+.bmi-value-container {
+    margin-bottom: 12px;
+}
+
+.bmi-value-label {
+    display: block;
+    color: rgba(255, 248, 245, 0.7);
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.bmi-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff8f5;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* BMI category labels with friendly colors */
+.bmi-category {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+.bmi-category.needs-nourishment {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffd54f;
+}
+
+.bmi-category.balanced {
+    background: rgba(40, 167, 69, 0.2);
+    color: #81c784;
+}
+
+.bmi-category.mindful {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ffb74d;
+}
+
+.bmi-category.health-journey {
+    background: rgba(156, 39, 176, 0.2);
+    color: #ce93d8;
+}
+
+/* Reset button */
+.bmi-reset-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: rgba(255, 248, 245, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+}
+
+.bmi-reset-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* BMI disclaimer text */
+.bmi-disclaimer {
+    color: rgba(255, 248, 245, 0.6);
+    font-size: 0.75rem;
+    text-align: center;
+    margin-top: 16px;
+    font-style: italic;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+/* Smaller screens */
+@media (max-width: 360px) {
+    .scan-button {
+        width: 170px;
+        height: 170px;
+        font-size: 1.2rem;
+    }
+    
+    .header h1 {
+        font-size: 2.1rem;
+    }
+    
+    .manual-entry-home {
+        padding: 20px;
+        max-width: 300px;
+    }
+    
+    .manual-input-row input {
+        width: 160px;
+    }
+}
+
+/* Style overrides for html5-qrcode library elements */
+#reader video {
+    border-radius: 16px;
+}
+
+#reader__scan_region {
+    background: transparent !important;
+}
+
+#reader__dashboard {
+    padding: 10px !important;
+}
+
+/* Manual entry on scanner screen */
+.scanner-manual-entry {
+    margin-top: 24px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.scanner-manual-entry p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.scanner-manual-input-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.scanner-manual-input-row input {
+    flex: 1;
+    max-width: 200px;
+    padding: 12px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.scanner-manual-input-row input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.scanner-manual-input-row input:focus {
+    outline: none;
+    border-color: #e07a5f;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.scanner-lookup-btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.scanner-lookup-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   CHATBOT STYLES
+   ============================================ */
+
+/* Floating Action Button */
+.chat-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(224, 122, 95, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-fab:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(224, 122, 95, 0.5);
+}
+
+.chat-fab-text {
+    display: inline;
+}
+
+@media (max-width: 400px) {
+    .chat-fab-text {
+        display: none;
+    }
+    .chat-fab {
+        padding: 16px;
+        border-radius: 50%;
+        font-size: 1.3rem;
+    }
+}
+
+/* Chat Modal Overlay */
+.chat-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(45, 35, 55, 0.85);
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 2000;
+    padding: 16px;
+}
+
+.chat-modal.open {
+    display: flex;
+}
+
+/* Chat Container */
+.chat-container {
+    width: 100%;
+    max-width: 420px;
+    max-height: 85vh;
+    background: #fffaf7;
+    border-radius: 24px 24px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Chat Header */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #a78bda 0%, #9d6eb5 100%);
+    color: white;
+}
+
+.chat-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.chat-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.chat-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Chat Messages Area */
+.chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 300px;
+    max-height: 50vh;
+}
+
+/* Chat Bubble Base */
+.chat-bubble {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Bot Message */
+.chat-bubble.bot {
+    background: #f0ebe8;
+    color: #3d3347;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+/* User Message */
+.chat-bubble.user {
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Goal Selection Buttons */
+.goal-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.goal-btn {
+    padding: 12px 16px;
+    background: white;
+    border: 2px solid #efe8e4;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.goal-btn:hover {
+    border-color: #e07a5f;
+    background: #fff5f0;
+}
+
+.goal-btn.selected {
+    border-color: #e07a5f;
+    background: linear-gradient(135deg, #fff5f0 0%, #ffe8e0 100%);
+}
+
+/* Quick Reply Buttons */
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.quick-reply-btn {
+    padding: 8px 14px;
+    background: white;
+    border: 1.5px solid #e07a5f;
+    border-radius: 50px;
+    color: #e07a5f;
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-reply-btn:hover {
+    background: #e07a5f;
+    color: white;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #9a8ba3;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+}
+
+/* Chat Input Area */
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid #efe8e4;
+    background: #fffaf7;
+    align-items: center;
+}
+
+.chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 2px solid #efe8e4;
+    border-radius: 50px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    color: #3d3347;
+    transition: border-color 0.2s ease;
+}
+
+.chat-input:focus {
+    outline: none;
+    border-color: #e07a5f;
+}
+
+.chat-input::placeholder {
+    color: #a99baf;
+}
+
+.chat-send {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: linear-gradient(135deg, #e8a598 0%, #e07a5f 100%);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chat-send:hover {
+    transform: scale(1.05);
+}
+
+/* Chat Disclaimer */
+.chat-disclaimer {
+    padding: 8px 16px;
+    background: #f5f0ed;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #9a8ba3;
+}

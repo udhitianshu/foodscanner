@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Set character encoding for proper emoji display -->
+    <meta charset="UTF-8">
+    <!-- Configure viewport for mobile-first responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- App title shown in browser tab -->
+    <title>Food Scanner 🍎</title>
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Include html5-qrcode library for barcode scanning functionality -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Main container that holds all app content -->
+    <div class="container">
+        
+        <!-- Points display - shows user's contribution points -->
+        <div id="points-display" class="points-display">
+            <span class="points-icon">⭐</span>
+            <span id="points-count">0</span>
+            <span class="points-label">pts</span>
+        </div>
+        
+        <!-- HOME SCREEN: Shows scan button -->
+        <div id="home-screen" class="screen active">
+            <!-- App header with emoji logo -->
+            <div class="header">
+                <h1>🍎 Food Scanner</h1>
+                <p class="tagline">Scan. Check. Eat Smart! ✨</p>
+            </div>
+            
+            <!-- Large scan button - main CTA for the app -->
+            <button id="scan-btn" class="scan-button">
+                Scan Food 📦
+            </button>
+            
+            <!-- Brief instruction text for users - friendly microcopy -->
+            <p class="instruction">Just tap and let us check what's inside 🍎</p>
+            
+            <!-- Manual entry option on home screen - glassmorphism card -->
+            <div class="manual-entry-home">
+                <!-- Search mode toggle -->
+                <div class="search-mode-toggle">
+                    <button type="button" id="mode-barcode-btn" class="search-mode-btn active">🔢 Barcode</button>
+                    <button type="button" id="mode-name-btn" class="search-mode-btn">🔍 Search by Name</button>
+                </div>
+                
+                <!-- Barcode input -->
+                <div id="barcode-search-section" class="search-section">
+                    <p>Type in a barcode ✨</p>
+                    <div class="manual-input-row">
+                        <input type="text" id="home-barcode-input" placeholder="e.g. 5449000000996" inputmode="numeric">
+                        <button id="home-lookup-btn">Look Up</button>
+                    </div>
+                </div>
+                
+                <!-- Name search input -->
+                <div id="name-search-section" class="search-section" style="display: none;">
+                    <p>Search for a product 🔍</p>
+                    <div class="manual-input-row">
+                        <input type="text" id="home-name-input" placeholder="e.g. Coca Cola, Oreo...">
+                        <button id="home-search-btn">Search</button>
+                    </div>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+                
+                <!-- BMI Calculator Section - inside the card -->
+                <div class="bmi-section">
+                    <button id="bmi-toggle" class="bmi-toggle">
+                        <span class="bmi-toggle-icon">📏</span>
+                        <span class="bmi-toggle-text">Your Body Basics (Optional)</span>
+                        <span id="bmi-arrow" class="bmi-arrow">▼</span>
+                    </button>
+                    
+                    <div id="bmi-content" class="bmi-content">
+                        <p class="bmi-subtitle">Just to give you better food insights</p>
+                        
+                        <div class="bmi-input-group">
+                            <label class="bmi-label">I am</label>
+                            <div class="gender-toggle">
+                                <button type="button" id="gender-male-btn" class="gender-btn">
+                                    <span>👨</span> Male
+                                </button>
+                                <button type="button" id="gender-female-btn" class="gender-btn">
+                                    <span>👩</span> Female
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bmi-input-group">
+                            <label class="bmi-label">Height</label>
+                            <div class="bmi-unit-toggle">
+                                <button type="button" id="height-cm-btn" class="unit-btn active">cm</button>
+                                <button type="button" id="height-ft-btn" class="unit-btn">ft-in</button>
+                            </div>
+                            <div id="height-cm-input" class="bmi-input-row">
+                                <input type="number" id="height-cm" placeholder="170" inputmode="decimal" min="50" max="300">
+                                <span class="input-unit">cm</span>
+                            </div>
+                            <div id="height-ft-input" class="bmi-input-row" style="display: none;">
+                                <input type="number" id="height-ft" placeholder="5" inputmode="decimal" min="1" max="8">
+                                <span class="input-unit">ft</span>
+                                <input type="number" id="height-in" placeholder="7" inputmode="decimal" min="0" max="11">
+                                <span class="input-unit">in</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bmi-input-group">
+                            <label class="bmi-label">Weight</label>
+                            <div class="bmi-unit-toggle">
+                                <button type="button" id="weight-kg-btn" class="unit-btn active">kg</button>
+                                <button type="button" id="weight-lbs-btn" class="unit-btn">lbs</button>
+                            </div>
+                            <div id="weight-kg-input" class="bmi-input-row">
+                                <input type="number" id="weight-kg" placeholder="70" inputmode="decimal" min="20" max="500">
+                                <span class="input-unit">kg</span>
+                            </div>
+                            <div id="weight-lbs-input" class="bmi-input-row" style="display: none;">
+                                <input type="number" id="weight-lbs" placeholder="154" inputmode="decimal" min="44" max="1100">
+                                <span class="input-unit">lbs</span>
+                            </div>
+                        </div>
+                        
+                        <div id="bmi-result" class="bmi-result" style="display: none;">
+                            <div class="bmi-value-container">
+                                <span class="bmi-value-label">Your BMI</span>
+                                <span id="bmi-value" class="bmi-value">--</span>
+                            </div>
+                            <div id="bmi-category" class="bmi-category">--</div>
+                        </div>
+                        
+                        <button type="button" id="bmi-reset-btn" class="bmi-reset-btn">Reset 🔄</button>
+                        
+                        <p class="bmi-disclaimer">BMI is a general guideline, not a medical diagnosis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCANNER SCREEN: Shows camera view for scanning -->
+        <div id="scanner-screen" class="screen">
+            <!-- Header for scanner view -->
+            <div class="scanner-header">
+                <h2>📷 Point at Barcode</h2>
+                <!-- Back button to return to home -->
+                <button id="back-btn" class="back-button">← Back</button>
+            </div>
+            
+            <!-- Container where the camera feed will be rendered -->
+            <div id="reader"></div>
+            
+            <!-- Loading indicator shown while processing -->
+            <div id="scanning-status" class="status-text">
+                Looking for barcode... 🔍
+            </div>
+            
+            <!-- Manual barcode entry on scan screen -->
+            <div class="scanner-manual-entry">
+                <p>Camera not working? Type the barcode:</p>
+                <div class="scanner-manual-input-row">
+                    <input type="text" id="scanner-barcode-input" placeholder="Enter barcode number" inputmode="numeric">
+                    <button id="scanner-lookup-btn" class="scanner-lookup-btn">Go</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RESULT SCREEN: Shows product info and health score -->
+        <div id="result-screen" class="screen">
+            <!-- Back button to scan another product -->
+            <button id="scan-again-btn" class="back-button">← Scan Another</button>
+            
+            <!-- Product information container -->
+            <div class="result-card">
+                <!-- Product header with image and name -->
+                <div class="product-header">
+                    <div id="product-image" class="product-image-large">
+                        <div class="no-image-large">📦</div>
+                    </div>
+                    <h2 id="product-name" class="product-name">Product Name</h2>
+                </div>
+                
+                <!-- Health percentage display -->
+                <div class="health-percentage-container">
+                    <div class="health-ring" id="health-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="health-ring-bg" cx="50" cy="50" r="45"/>
+                            <circle class="health-ring-progress" id="health-ring-progress" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <div class="health-percentage-text">
+                            <span id="health-percentage">0</span>%
+                        </div>
+                    </div>
+                    <p id="health-label" class="health-label">Health Score</p>
+                </div>
+                
+                <!-- Nutritional breakdown -->
+                <div class="nutrition-section" id="nutrition-section">
+                    <h3>🥗 Nutrition Facts <span class="per-100g">(per 100g)</span></h3>
+                    
+                    <div class="nutrition-grid">
+                        <div class="nutrition-item">
+                            <span class="nutrition-icon">🔥</span>
+                            <span class="nutrition-label">Calories</span>
+                            <span id="nut-calories" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-icon">🍬</span>
+                            <span class="nutrition-label">Sugar</span>
+                            <span id="nut-sugar" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-icon">🧈</span>
+                            <span class="nutrition-label">Fat</span>
+                            <span id="nut-fat" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-icon">🥖</span>
+                            <span class="nutrition-label">Carbs</span>
+                            <span id="nut-carbs" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-icon">💪</span>
+                            <span class="nutrition-label">Protein</span>
+                            <span id="nut-protein" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item">
+                            <span class="nutrition-icon">🌾</span>
+                            <span class="nutrition-label">Fiber</span>
+                            <span id="nut-fiber" class="nutrition-value">--</span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="minerals-heading">⚡ Minerals</h4>
+                    <div class="nutrition-grid minerals-grid">
+                        <div class="nutrition-item mineral">
+                            <span class="nutrition-label">Sodium</span>
+                            <span id="nut-sodium" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item mineral">
+                            <span class="nutrition-label">Potassium</span>
+                            <span id="nut-potassium" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item mineral">
+                            <span class="nutrition-label">Calcium</span>
+                            <span id="nut-calcium" class="nutrition-value">--</span>
+                        </div>
+                        <div class="nutrition-item mineral">
+                            <span class="nutrition-label">Iron</span>
+                            <span id="nut-iron" class="nutrition-value">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ingredients section -->
+                <div class="ingredients-section">
+                    <h3>📋 Ingredients</h3>
+                    <p id="ingredients-list" class="ingredients-text">
+                        Ingredients will appear here...
+                    </p>
+                    <button id="analyze-ingredients-btn" class="analyze-btn">🔬 Explain Ingredients</button>
+                    <div id="ingredients-analysis" class="ingredients-analysis"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ERROR SCREEN: Shows when product not found or API error -->
+        <div id="error-screen" class="screen">
+            <!-- Back button to try again -->
+            <button id="error-back-btn" class="back-button">← Try Again</button>
+            
+            <!-- Error message container -->
+            <div class="error-card">
+                <div class="error-emoji">😕</div>
+                <h2>Oops!</h2>
+                <p id="error-message">Product not found. Try scanning again.</p>
+                
+                <!-- Community help message -->
+                <p class="community-help">Help the community 🍎</p>
+                <p class="community-sub">Add once, help everyone!</p>
+                
+                <!-- Quick add from link - simplified flow -->
+                <div class="quick-link-add">
+                    <input type="url" id="quick-url-input" placeholder="Paste product link here..." class="quick-url-input">
+                    <button id="quick-fetch-btn" class="quick-fetch-btn">
+                        🔗 Fetch Product
+                    </button>
+                </div>
+                
+                <!-- Divider -->
+                <div class="error-divider">
+                    <span>or</span>
+                </div>
+                
+                <!-- Option to add manually -->
+                <button id="add-product-btn" class="add-product-button-secondary">
+                    ✏️ Add Manually
+                </button>
+            </div>
+        </div>
+        
+        <!-- CONFIRMATION SCREEN: Preview before saving -->
+        <div id="confirm-screen" class="screen">
+            <!-- Back button -->
+            <button id="confirm-back-btn" class="back-button">← Back</button>
+            
+            <!-- Confirmation card -->
+            <div class="confirm-card">
+                <h2>✅ Confirm Product</h2>
+                <p class="confirm-subtitle">Review before adding to database</p>
+                
+                <!-- Preview card -->
+                <div class="preview-card">
+                    <div class="preview-row">
+                        <span class="preview-label">Product Name</span>
+                        <input type="text" id="confirm-name" class="preview-input" placeholder="Product name">
+                    </div>
+                    <div class="preview-row">
+                        <span class="preview-label">Ingredients</span>
+                        <textarea id="confirm-ingredients" class="preview-textarea" rows="4" placeholder="Ingredients list..."></textarea>
+                    </div>
+                    <div class="preview-row source-row">
+                        <span class="preview-label">Source</span>
+                        <span id="confirm-source" class="preview-source">User contributed</span>
+                    </div>
+                </div>
+                
+                <!-- No ingredients? OCR option -->
+                <div id="ocr-fallback" class="ocr-fallback" style="display: none;">
+                    <p>📸 No ingredients found? Upload a photo!</p>
+                    <input type="file" id="confirm-photo" accept="image/*" capture="environment" style="display: none;">
+                    <button type="button" id="confirm-photo-btn" class="ocr-btn">Take Photo of Label</button>
+                    <div id="confirm-photo-status" class="status-msg"></div>
+                </div>
+                
+                <!-- Points preview -->
+                <div class="points-preview">
+                    <span class="points-preview-text">You'll earn</span>
+                    <span id="points-earn" class="points-earn">+10</span>
+                    <span class="points-preview-text">points!</span>
+                </div>
+                
+                <!-- Confirm button -->
+                <button id="confirm-save-btn" class="confirm-save-btn">
+                    Save & Earn Points 🎉
+                </button>
+            </div>
+        </div>
+        
+        <!-- ADD PRODUCT SCREEN: Form to add new products to local database -->
+        <div id="add-screen" class="screen">
+            <!-- Back button -->
+            <button id="add-back-btn" class="back-button">← Back</button>
+            
+            <!-- Add product form -->
+            <div class="add-card">
+                <h2>➕ Add New Product</h2>
+                <p class="add-subtitle">Add this product to your local database</p>
+                
+                <!-- Quick add options -->
+                <div class="quick-add-options">
+                    <div class="quick-option">
+                        <label>📷 Scan Ingredients Photo</label>
+                        <p class="option-desc">Take a photo of the ingredients label</p>
+                        <input type="file" id="ingredients-photo" accept="image/*" capture="environment" style="display: none;">
+                        <button type="button" id="photo-btn" class="option-button">Take Photo 📸</button>
+                        <div id="photo-status" class="status-msg"></div>
+                    </div>
+                    
+                    <div class="quick-option">
+                        <label>🔗 Import from URL</label>
+                        <p class="option-desc">Paste a product link from any online store</p>
+                        <div class="url-input-row">
+                            <input type="url" id="product-url" placeholder="https://amazon.com/product...">
+                            <button type="button" id="fetch-url-btn" class="option-button-small">Fetch</button>
+                        </div>
+                        <div id="url-status" class="status-msg"></div>
+                    </div>
+                </div>
+                
+                <div class="divider">
+                    <span>or enter manually</span>
+                </div>
+                
+                <form id="add-product-form">
+                    <div class="form-group">
+                        <label for="add-barcode">Barcode</label>
+                        <input type="text" id="add-barcode" placeholder="Enter barcode" inputmode="numeric" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="add-name">Product Name</label>
+                        <input type="text" id="add-name" placeholder="e.g. Chocolate Bar" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="add-ingredients">Ingredients</label>
+                        <textarea id="add-ingredients" placeholder="e.g. sugar, cocoa butter, milk..." rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button">Save Product 💾</button>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Floating Chat Button -->
+    <button id="chat-fab" class="chat-fab">
+        💬 <span class="chat-fab-text">Food Buddy</span>
+    </button>
+    
+    <!-- Chat Modal -->
+    <div id="chat-modal" class="chat-modal">
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <span class="chat-title">🍎 Food Buddy</span>
+                <button id="chat-close" class="chat-close">✕</button>
+            </div>
+            
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="chat-messages">
+                <!-- Messages will be added here dynamically -->
+            </div>
+            
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Ask me anything about food...">
+                <button id="chat-send" class="chat-send">→</button>
+            </div>
+            
+            <!-- Chat Disclaimer -->
+            <div class="chat-disclaimer">
+                Educational guidance only. Not medical advice.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+You are a senior full-stack developer.
+
+I already have a Food Scanner web app with barcode scanning, Open Food Facts integration, and a local custom product database.
+
+I want to ADD a new feature that allows users to easily add missing products using a SINGLE CLICK from e-commerce product links (Amazon, Flipkart, Blinkit, Zepto, BigBasket, etc.), and reward users with points when they contribute products.
+
+FEATURE TO BUILD: "Add Product via Link + Reward Points"
+
+FUNCTIONAL REQUIREMENTS:
+
+1. ADD PRODUCT VIA LINK (VERY EASY FLOW)
+- On the product-not-found screen, add a button:
+  "➕ Add Product from Link"
+- When clicked:
+  - Show a simple input field to paste a product URL
+  - One click "Fetch Product" button
+
+2. LINK PARSING & DATA EXTRACTION
+- When user submits a product link:
+  - Fetch the page HTML (client-side or server-side if needed)
+  - Automatically extract:
+    - Product name
+    - Brand (if available)
+    - Ingredients text (if present)
+- If ingredients are NOT found:
+  - Show an optional fallback:
+    "📸 Upload ingredient label photo (OCR)"
+- Pre-fill extracted data into a confirmation form
+
+3. CONFIRMATION STEP (IMPORTANT)
+- Show a preview card:
+  - Product name
+  - Ingredients
+  - Source link
+- Allow user to:
+  - Edit text manually
+  - Confirm submission
+
+4. SAVE TO LOCAL DATABASE
+- On confirmation:
+  - Save product into the app’s custom product database
+  - Mark source as:
+    "User-contributed via link"
+
+5. REWARD SYSTEM (GAMIFIED)
+- Introduce a simple points system:
+  - +10 points for adding a new verified product
+  - +5 points if OCR is used
+- Store points per user (localStorage for MVP)
+- Display:
+  "🎉 You earned 10 scan points!"
+
+6. USE OF POINTS
+- Points increase user's free scan limit
+- Example:
+  - 1 product added = +5 extra scans
+- Show points count subtly in UI (top right or profile modal)
+
+7. UI / UX CONSTRAINTS
+- Keep flow extremely simple:
+  Paste link → Fetch → Confirm → Done
+- Use friendly Gen-Z copy:
+  "Help the community 🍎"
+  "Add once, help everyone"
+- Mobile-first
+- No clutter
+- Soft animations
+
+IMPORTANT TECH CONSTRAINTS:
+- Do NOT use paid APIs
+- Use Fetch API
+- Use DOM parsing for basic metadata
+- OCR can be mocked or optional in MVP
+- Points stored locally (no auth for MVP)
+
+OUTPUT REQUIRED:
+- Updated HTML structure
+- Updated CSS for new components
+- JavaScript logic for:
+  - Link parsing
+  - Product prefill
+  - Points calculation
+- Comment every major block of code
+- Keep existing app logic untouched
+
+GOAL:
+Make adding a missing product so easy that users WANT to do it, and feel rewarded for helping others.

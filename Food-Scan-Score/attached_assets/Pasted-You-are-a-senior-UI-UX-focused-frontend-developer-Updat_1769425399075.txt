@@ -1,0 +1,78 @@
+You are a senior UI/UX-focused frontend developer.
+
+Update the existing homepage UI of my Food Scanner web app to make it more modern, warm, and premium while keeping the current layout and functionality intact.
+
+CURRENT UI CONTEXT:
+- Purple gradient background
+- App title "Food Scanner" with apple emoji
+- Tagline "Scan. Check. Eat Smart!"
+- Large circular "Scan Food" button
+- Manual barcode input field with "Look Up" button
+
+DESIGN GOALS:
+- Make the UI feel warmer, friendlier, and more Gen-Z appealing
+- Improve visual hierarchy and spacing
+- Make the primary scan action feel more tappable and premium
+- Keep everything simple and clean (no clutter)
+
+DESIGN UPDATES TO APPLY:
+
+1. BACKGROUND:
+- Use a softer gradient (lavender → warm violet)
+- Add subtle radial glow behind the scan button for focus
+- Avoid harsh contrast
+
+2. TYPOGRAPHY:
+- Use a modern rounded font (Poppins or Inter)
+- Make the app title bold and friendly
+- Slightly reduce tagline opacity for elegance
+
+3. SCAN BUTTON:
+- Keep it circular
+- Add:
+  - Soft shadow
+  - Hover / tap animation (scale down slightly)
+  - Inner glow or border for depth
+- Make text slightly bolder
+- Keep emoji but balance spacing
+
+4. MANUAL BARCODE CARD:
+- Turn manual input section into a soft card:
+  - Rounded corners
+  - Slight glassmorphism / blur effect
+  - Lighter background than page
+- Increase padding
+- Improve input field spacing
+
+5. BUTTONS:
+- Round all buttons fully (pill style)
+- Use consistent color palette
+- Add hover / active states
+
+6. COLOR PALETTE (DO NOT CHANGE LOGIC):
+- Primary: soft peach / coral accent for buttons
+- Background: warm purple tones
+- Text: off-white / soft white
+- Avoid pure white and pure black
+
+7. MICRO COPY:
+- Update helper text to feel friendly:
+  Example:
+  "Tap to scan a barcode and check ingredients" → 
+  "Just tap and let us check what’s inside 🍎"
+
+IMPORTANT CONSTRAINTS:
+- Do NOT change JavaScript logic
+- Do NOT remove existing elements
+- Update only HTML and CSS
+- Keep it mobile-first
+- Comment CSS changes clearly
+
+OUTPUT REQUIRED:
+- Updated HTML (if needed)
+- Updated CSS with comments explaining design choices
+- No external paid libraries
+- Use Google Fonts if required
+
+The final UI should feel:
+Warm • Trustworthy • Modern • App-like • Gen-Z friendly

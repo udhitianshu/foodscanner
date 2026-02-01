@@ -1,0 +1,91 @@
+You are a senior frontend developer.
+
+Add a friendly, non-medical chatbot to my Food Scanner web app.
+
+FEATURE: Food Goal Assistant Chatbot
+
+GOAL:
+Help users:
+- Decide personal goals
+- Ask food-related questions
+- Make better choices using friendly guidance
+
+IMPORTANT:
+This chatbot must NOT give medical advice.
+It should act like a supportive guide or bestie.
+
+FUNCTIONAL REQUIREMENTS:
+
+1. CHATBOT ENTRY POINT:
+- Floating button or icon:
+  "💬 Ask Food Buddy"
+- Opens a chat modal or page
+
+2. FIRST-TIME CHAT FLOW (GUIDED):
+When chatbot opens for first time, ask:
+- "What’s your main goal right now?"
+  Options:
+  - 🏃 Weight loss
+  - 💪 Muscle gain
+  - ✨ Healthy skin
+  - 🧠 General health
+  - 🍎 Just curious
+
+3. FOLLOW-UP QUESTIONS (BASED ON GOAL):
+Example:
+- Weight loss:
+  - "Do you prefer home food or packaged food?"
+- Skin:
+  - "Any concern like acne or dull skin?"
+
+4. QUESTION HANDLING:
+Allow users to ask:
+- "Is this food good for my goal?"
+- "Can I eat this daily?"
+- "Suggest better alternatives"
+
+5. RESPONSE STYLE:
+- Friendly
+- Simple
+- Non-judgmental
+- Emojis allowed
+- Example tone:
+  "This snack is okay sometimes, but not an everyday bestie 🧡"
+
+6. DATA USAGE:
+- Use:
+  - Scanned product data
+  - Ingredients
+  - Nutrition values
+  - User goal
+  - BMI category (if available)
+- Use rule-based responses for MVP
+- No external paid AI API required for MVP
+
+7. SAFETY & DISCLAIMER:
+- Always show small footer text in chat:
+  "Educational guidance only. Not medical advice."
+
+8. STORAGE:
+- Store selected goal in localStorage
+- Remember goal across sessions
+
+9. UI / DESIGN:
+- Chat bubbles
+- Soft colors
+- Rounded corners
+- Typing animation (optional)
+- Mobile-first
+
+OUTPUT REQUIRED:
+- HTML for chatbot UI
+- CSS for chat design
+- JavaScript logic for:
+  - Goal selection
+  - Basic Q&A responses
+- Clear comments explaining logic
+
+IMPORTANT CONSTRAINTS:
+- Do NOT claim medical accuracy
+- Do NOT diagnose
+- Keep everything supportive and friendly
